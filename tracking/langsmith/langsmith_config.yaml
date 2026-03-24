@@ -1,0 +1,34 @@
+# LangSmith Configuration
+langsmith:
+  api_key: "${LANGCHAIN_API_KEY}"
+  project: "enterprise-rag"
+  tracing_v2: true
+
+tracing:
+  enabled: true
+  batch_size: 100
+  flush_interval: 5
+  max_retries: 3
+
+logging:
+  log_prompts: true
+  log_outputs: true
+  log_retrieved_documents: true
+  log_embeddings: false
+  log_metadata: true
+
+evaluation:
+  auto_evaluate: false
+  evaluators:
+    - "correctness"
+    - "relevance"
+    - "faithfulness"
+
+dataset:
+  upload_results: true
+  reference_examples: true
+
+alerts:
+  enabled: true
+  latency_threshold_ms: 5000
+  error_rate_threshold: 0.05

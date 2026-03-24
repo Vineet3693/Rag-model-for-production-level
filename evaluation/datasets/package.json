@@ -1,0 +1,12 @@
+{
+  "name": "enterprise-rag-evaluation",
+  "version": "1.0.0",
+  "description": "Evaluation datasets for RAG system",
+  "main": "",
+  "scripts": {
+    "test": "echo \"No tests specified\""
+  },
+  "keywords": ["rag", "evaluation", "datasets"],
+  "author": "",
+  "license": "MIT"
+}

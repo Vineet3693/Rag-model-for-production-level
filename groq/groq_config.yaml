@@ -1,0 +1,41 @@
+# Groq API Configuration
+api:
+  base_url: "https://api.groq.com/openai/v1"
+  timeout: 30
+  max_retries: 3
+  retry_delay: 1
+
+# Model configurations
+models:
+  primary:
+    name: "llama3-70b-8192"
+    max_tokens: 8192
+    temperature: 0.1
+    top_p: 1.0
+    use_for: ["generation", "complex_reasoning"]
+  
+  fast:
+    name: "llama3-8b-8192"
+    max_tokens: 8192
+    temperature: 0.3
+    top_p: 1.0
+    use_for: ["query_rewrite", "simple_tasks"]
+  
+  reasoning:
+    name: "mixtral-8x7b-32768"
+    max_tokens: 32768
+    temperature: 0.2
+    top_p: 1.0
+    use_for: ["complex_reasoning", "analysis"]
+
+# Rate limiting
+rate_limits:
+  requests_per_minute: 60
+  tokens_per_minute: 100000
+  burst_limit: 10
+
+# Fallback configuration
+fallback:
+  enabled: true
+  max_attempts: 2
+  backoff_multiplier: 2

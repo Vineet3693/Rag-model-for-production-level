@@ -1,0 +1,48 @@
+{
+  "models": [
+    {
+      "id": "llama3-70b-8192",
+      "name": "Llama 3 70B",
+      "provider": "meta",
+      "context_window": 8192,
+      "max_output_tokens": 8192,
+      "capabilities": ["text_generation", "code_generation", "reasoning"],
+      "recommended_for": ["complex_queries", "detailed_answers", "analysis"],
+      "cost_per_1k_tokens": {
+        "input": 0.00059,
+        "output": 0.00079
+      },
+      "status": "active"
+    },
+    {
+      "id": "llama3-8b-8192",
+      "name": "Llama 3 8B",
+      "provider": "meta",
+      "context_window": 8192,
+      "max_output_tokens": 8192,
+      "capabilities": ["text_generation", "fast_response"],
+      "recommended_for": ["query_rewrite", "simple_tasks", "classification"],
+      "cost_per_1k_tokens": {
+        "input": 0.00005,
+        "output": 0.00008
+      },
+      "status": "active"
+    },
+    {
+      "id": "mixtral-8x7b-32768",
+      "name": "Mixtral 8x7B",
+      "provider": "mistral",
+      "context_window": 32768,
+      "max_output_tokens": 32768,
+      "capabilities": ["text_generation", "long_context", "reasoning"],
+      "recommended_for": ["long_documents", "complex_reasoning", "multi_step"],
+      "cost_per_1k_tokens": {
+        "input": 0.00024,
+        "output": 0.00024
+      },
+      "status": "active"
+    }
+  ],
+  "default_model": "llama3-70b-8192",
+  "fallback_order": ["llama3-70b-8192", "mixtral-8x7b-32768", "llama3-8b-8192"]
+}

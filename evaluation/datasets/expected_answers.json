@@ -1,0 +1,60 @@
+{
+  "expected_answers": {
+    "tq001": {
+      "answer": "Yes, the company allows employees to work from home up to 3 days per week with manager approval. You'll need to coordinate with your team and ensure you have proper setup for remote work.",
+      "source_documents": ["employee_handbook.pdf", "remote_work_policy.docx"],
+      "confidence_threshold": 0.85
+    },
+    "tq002": {
+      "answer": "Full-time employees receive 15 vacation days per year, accruing at 1.25 days per month. Part-time employees receive prorated vacation time based on hours worked.",
+      "source_documents": ["benefits_guide.pdf", "pto_policy.pdf"],
+      "confidence_threshold": 0.90
+    },
+    "tq003": {
+      "answer": "Dental coverage is included in the Premium health insurance plan. For Basic and Standard plans, dental can be added as an optional rider for $25/month individual or $60/month family coverage.",
+      "source_documents": ["insurance_options.xlsx", "benefits_guide.pdf"],
+      "confidence_threshold": 0.88
+    },
+    "tq004": {
+      "answer": "To submit an expense for a client dinner: 1) Log into the finance portal, 2) Click 'New Expense Report', 3) Add the expense with category 'Client Entertainment', 4) Upload the receipt, 5) Include client names and business purpose, 6) Submit for approval.",
+      "source_documents": ["expense_policy.pdf", "finance_portal_guide.pdf"],
+      "confidence_threshold": 0.92
+    },
+    "tq005": {
+      "answer": "Using public WiFi for work is not recommended. If necessary, always connect through the company VPN first, avoid accessing sensitive data, and never conduct financial transactions on public networks.",
+      "source_documents": ["security_policy.pdf", "remote_work_guidelines.pdf"],
+      "confidence_threshold": 0.95
+    },
+    "tq006": {
+      "answer": "For IT support, contact the Help Desk at helpdesk@company.com, call ext. 4357 (HELP), or submit a ticket through the IT portal. For urgent issues, use the emergency line at 555-0199.",
+      "source_documents": ["it_support_guide.pdf", "employee_directory.xlsx"],
+      "confidence_threshold": 0.90
+    },
+    "tq007": {
+      "answer": "Software installation requires IT approval. Submit a software request through the IT portal with business justification. Only approved software from the company catalog can be installed. Unauthorized software may be removed.",
+      "source_documents": ["it_policy.pdf", "software_guidelines.pdf"],
+      "confidence_threshold": 0.87
+    },
+    "tq008": {
+      "answer": "If you get sick, notify your manager as soon as possible. You have 10 sick days per year. For absences over 3 consecutive days, a doctor's note is required. Remote work may be an option if you're well enough but contagious.",
+      "source_documents": ["employee_handbook.pdf", "sick_leave_policy.pdf"],
+      "confidence_threshold": 0.89
+    },
+    "tq009": {
+      "answer": "To update direct deposit: 1) Log into the HR portal, 2) Navigate to 'Payroll Settings', 3) Click 'Direct Deposit', 4) Add or edit bank account information, 5) Upload a voided check or bank letter, 6) Changes take effect next pay period.",
+      "source_documents": ["payroll_guide.pdf", "hr_portal_instructions.pdf"],
+      "confidence_threshold": 0.93
+    },
+    "tq010": {
+      "answer": "Parental leave provides 12 weeks of paid leave for primary caregivers and 4 weeks for secondary caregivers. This applies to birth, adoption, or foster placement. Leave must be taken within 12 months of the child's arrival.",
+      "source_documents": ["parental_leave_policy.pdf", "benefits_guide.pdf"],
+      "confidence_threshold": 0.91
+    }
+  },
+  "metadata": {
+    "created_at": "2024-01-15",
+    "version": "1.0",
+    "total_answers": 10,
+    "average_confidence_threshold": 0.90
+  }
+}

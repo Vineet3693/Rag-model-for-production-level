@@ -1,0 +1,182 @@
+# WhyLabs Configuration
+
+# API Configuration
+whylabs:
+  api_key: ${WHYLABS_API_KEY}
+  org_id: ${WHYLABS_ORG_ID}
+  default_dataset_id: rag-enterprise-pipeline
+  endpoint: https://api.whylabsapp.com
+  timeout_seconds: 30
+  max_retries: 3
+
+# Dataset Configuration
+datasets:
+  queries:
+    dataset_id: rag-queries
+    schema:
+      query_id: string
+      user_id: string
+      query_text: text
+      timestamp: datetime
+      session_id: string
+      metadata: map<string, string>
+    
+  retrievals:
+    dataset_id: rag-retrievals
+    schema:
+      retrieval_id: string
+      query_id: string
+      document_ids: list<string>
+      scores: list<float>
+      retrieval_time_ms: float
+      source: string
+    
+  generations:
+    dataset_id: rag-generations
+    schema:
+      generation_id: string
+      query_id: string
+      retrieved_context: text
+      generated_response: text
+      model_name: string
+      tokens_used: int
+      generation_time_ms: float
+    
+  feedback:
+    dataset_id: rag-feedback
+    schema:
+      feedback_id: string
+      query_id: string
+      user_id: string
+      rating: int
+      feedback_text: text
+      timestamp: datetime
+
+# Data Quality Monitoring
+data_quality:
+  metrics:
+    - completeness
+    - uniqueness
+    - cardinality
+    - distribution
+    - outliers
+    - drift
+  
+  checks:
+    - name: query_completeness
+      column: query_text
+      metric: completeness
+      threshold: 0.99
+      
+    - name: response_completeness
+      column: generated_response
+      metric: completeness
+      threshold: 0.99
+      
+    - name: latency_outliers
+      column: retrieval_time_ms
+      metric: outlier_count
+      method: stddev
+      threshold: 3.0
+      
+    - name: token_distribution
+      column: tokens_used
+      metric: distribution
+      check_type: chi_square
+
+# Profiling Configuration
+profiling:
+  enabled: true
+  interval_hours: 1
+  max_columns: 500
+  max_cardinality: 10000
+  sample_rate: 1.0
+  
+  text_profiling:
+    enabled: true
+    metrics:
+      - length
+      - word_count
+      - character_distribution
+      - language_detection
+      
+  numeric_profiling:
+    enabled: true
+    metrics:
+      - mean
+      - stddev
+      - min
+      - max
+      - quantiles
+      - histogram
+
+# Drift Detection
+drift_detection:
+  enabled: true
+  reference_period_days: 7
+  monitoring_period_days: 1
+  methods:
+    - psi  # Population Stability Index
+    - ks_test  # Kolmogorov-Smirnov
+    - chi_square
+  
+  thresholds:
+    warning: 0.1
+    critical: 0.2
+
+# Alerting
+alerts:
+  enabled: true
+  channels:
+    slack:
+      enabled: true
+      webhook_url: ${SLACK_WEBHOOK_URL}
+      channel: "#ml-monitoring"
+    
+    email:
+      enabled: true
+      recipients:
+        - ml-team@company.com
+        - data-quality@company.com
+    
+    pagerduty:
+      enabled: true
+      routing_key: ${PAGERDUTY_ROUTING_KEY}
+  
+  rules:
+    - name: high_error_rate
+      condition: error_rate > 0.05
+      severity: critical
+      
+    - name: data_drift_detected
+      condition: drift_score > 0.2
+      severity: warning
+      
+    - name: latency_spike
+      condition: p95_latency > 1000
+      severity: warning
+      
+    - name: completeness_drop
+      condition: completeness < 0.95
+      severity: critical
+
+# Performance Metrics
+performance:
+  track_metrics:
+    - p50_latency
+    - p95_latency
+    - p99_latency
+    - throughput
+    - error_rate
+    - cache_hit_rate
+  
+  sla_targets:
+    p95_latency_ms: 500
+    error_rate_percent: 1.0
+    availability_percent: 99.9
+
+# Retention Policy
+retention:
+  raw_data_days: 30
+  profile_data_days: 90
+  alert_history_days: 365

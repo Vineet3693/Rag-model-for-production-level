@@ -1,0 +1,45 @@
+{
+  "golden_dataset": [
+    {
+      "id": "q001",
+      "query": "What is the company's remote work policy?",
+      "expected_answer": "The company allows employees to work remotely up to 3 days per week with manager approval. Full-time remote work requires HR authorization.",
+      "context_documents": ["employee_handbook.pdf", "hr_policies.docx"],
+      "difficulty": "easy"
+    },
+    {
+      "id": "q002",
+      "query": "How do I request time off?",
+      "expected_answer": "To request time off, log into the HR portal, navigate to 'Time Off Requests', select the dates, choose the type of leave, and submit for manager approval at least 2 weeks in advance.",
+      "context_documents": ["employee_handbook.pdf", "hr_portal_guide.pdf"],
+      "difficulty": "easy"
+    },
+    {
+      "id": "q003",
+      "query": "What are the health insurance options available?",
+      "expected_answer": "The company offers three health insurance plans: Basic (80/20 coverage), Standard (90/10 coverage with lower deductible), and Premium (100% coverage with vision and dental included). Open enrollment is in November.",
+      "context_documents": ["benefits_guide.pdf", "insurance_options.xlsx"],
+      "difficulty": "medium"
+    },
+    {
+      "id": "q004",
+      "query": "Explain the process for expense reimbursement.",
+      "expected_answer": "Submit expenses through the finance portal within 30 days of incurrence. Attach receipts for all expenses over $25. Manager approval required for expenses over $500. Reimbursement is processed within 5-7 business days after approval.",
+      "context_documents": ["expense_policy.pdf", "finance_guidelines.docx"],
+      "difficulty": "medium"
+    },
+    {
+      "id": "q005",
+      "query": "What security protocols must be followed when working remotely?",
+      "expected_answer": "Remote workers must: 1) Use company-provided VPN for all connections, 2) Enable multi-factor authentication on all accounts, 3) Keep devices updated with latest security patches, 4) Use encrypted storage for sensitive data, 5) Report any security incidents immediately to IT.",
+      "context_documents": ["security_policy.pdf", "remote_work_guidelines.pdf"],
+      "difficulty": "hard"
+    }
+  ],
+  "metadata": {
+    "created_at": "2024-01-15",
+    "version": "1.0",
+    "total_queries": 5,
+    "domains": ["HR", "Finance", "Security", "IT"]
+  }
+}

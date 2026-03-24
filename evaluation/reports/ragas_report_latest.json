@@ -1,0 +1,40 @@
+{
+  "ragas_report": {
+    "timestamp": "2024-01-15T10:30:00Z",
+    "version": "1.0",
+    "metrics": {
+      "faithfulness": {
+        "score": 0.87,
+        "threshold": 0.80,
+        "status": "PASS"
+      },
+      "answer_relevancy": {
+        "score": 0.91,
+        "threshold": 0.85,
+        "status": "PASS"
+      },
+      "context_precision": {
+        "score": 0.84,
+        "threshold": 0.75,
+        "status": "PASS"
+      },
+      "context_recall": {
+        "score": 0.89,
+        "threshold": 0.80,
+        "status": "PASS"
+      },
+      "answer_correctness": {
+        "score": 0.86,
+        "threshold": 0.80,
+        "status": "PASS"
+      }
+    },
+    "overall_score": 0.874,
+    "total_queries_evaluated": 50,
+    "pass_rate": 0.92
+  },
+  "summary": {
+    "strengths": ["High answer relevancy", "Good context recall"],
+    "improvements": ["Context precision can be improved", "Faithfulness needs attention for complex queries"]
+  }
+}

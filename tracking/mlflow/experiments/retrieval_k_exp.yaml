@@ -1,0 +1,37 @@
+# Retrieval Top-K Experiment Configuration
+experiment:
+  name: "retrieval_top_k_optimization"
+  description: "Find optimal number of documents to retrieve for RAG"
+
+parameters:
+  top_k_values: [3, 5, 7, 10, 15, 20]
+  rerank_top_k: [3, 5, 7]
+  fusion_methods: ["rrf", "weighted_sum", "reciprocal_rank"]
+
+metrics:
+  primary: "answer_quality_score"
+  secondary:
+    - "context_precision"
+    - "context_recall"
+    - "faithfulness"
+    - "response_latency_ms"
+    - "token_usage"
+
+retrieval:
+  dense_weight: 0.7
+  sparse_weight: 0.3
+  use_reranker: true
+  reranker_model: "cohere"
+
+dataset:
+  name: "golden_dataset"
+  queries: 150
+
+model:
+  embedding: "BAAI/bge-large-en-v1.5"
+  generator: "llama3-70b-8192"
+
+execution:
+  parallel: true
+  max_workers: 4
+  timeout_per_run: 300

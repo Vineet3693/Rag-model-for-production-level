@@ -1,0 +1,70 @@
+{
+  "test_queries": [
+    {
+      "id": "tq001",
+      "query": "Can I work from home?",
+      "category": "remote_work",
+      "expected_intent": "policy_inquiry"
+    },
+    {
+      "id": "tq002",
+      "query": "How many vacation days do I get?",
+      "category": "benefits",
+      "expected_intent": "time_off_inquiry"
+    },
+    {
+      "id": "tq003",
+      "query": "What's the dental coverage?",
+      "category": "insurance",
+      "expected_intent": "benefits_inquiry"
+    },
+    {
+      "id": "tq004",
+      "query": "I need to submit an expense for a client dinner",
+      "category": "finance",
+      "expected_intent": "expense_submission"
+    },
+    {
+      "id": "tq005",
+      "query": "Is it safe to use public WiFi for work?",
+      "category": "security",
+      "expected_intent": "security_guidance"
+    },
+    {
+      "id": "tq006",
+      "query": "Who do I contact for IT support?",
+      "category": "IT",
+      "expected_intent": "support_request"
+    },
+    {
+      "id": "tq007",
+      "query": "Can I install software on my work laptop?",
+      "category": "IT",
+      "expected_intent": "policy_inquiry"
+    },
+    {
+      "id": "tq008",
+      "query": "What happens if I get sick?",
+      "category": "benefits",
+      "expected_intent": "sick_leave_inquiry"
+    },
+    {
+      "id": "tq009",
+      "query": "How do I update my direct deposit information?",
+      "category": "payroll",
+      "expected_intent": "payroll_update"
+    },
+    {
+      "id": "tq010",
+      "query": "What is the parental leave policy?",
+      "category": "benefits",
+      "expected_intent": "leave_policy_inquiry"
+    }
+  ],
+  "metadata": {
+    "created_at": "2024-01-15",
+    "version": "1.0",
+    "total_queries": 10,
+    "categories": ["remote_work", "benefits", "insurance", "finance", "security", "IT", "payroll"]
+  }
+}
