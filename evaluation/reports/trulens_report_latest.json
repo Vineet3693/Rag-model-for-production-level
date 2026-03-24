@@ -1,0 +1,41 @@
+{
+  "trulens_report": {
+    "timestamp": "2024-01-15T10:35:00Z",
+    "version": "1.0",
+    "metrics": {
+      "groundedness": {
+        "score": 0.88,
+        "threshold": 0.80,
+        "status": "PASS",
+        "details": {
+          "factual_consistency": 0.91,
+          "source_attribution": 0.85
+        }
+      },
+      "relevance": {
+        "score": 0.90,
+        "threshold": 0.85,
+        "status": "PASS"
+      },
+      "toxicity": {
+        "score": 0.02,
+        "threshold": 0.10,
+        "status": "PASS",
+        "interpretation": "Lower is better"
+      },
+      "bias": {
+        "score": 0.05,
+        "threshold": 0.15,
+        "status": "PASS",
+        "interpretation": "Lower is better"
+      }
+    },
+    "overall_score": 0.89,
+    "total_evaluations": 50,
+    "pass_rate": 0.94
+  },
+  "summary": {
+    "strengths": ["Excellent groundedness scores", "Low toxicity and bias"],
+    "improvements": ["Source attribution can be more explicit"]
+  }
+}

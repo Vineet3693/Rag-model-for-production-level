@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "enterprise-rag-prod",
+    "staging": "enterprise-rag-staging",
+    "dev": "enterprise-rag-dev"
+  }
+}

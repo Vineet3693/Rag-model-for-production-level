@@ -1,0 +1,124 @@
+name: RAG Evaluation
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'  # Run every Monday at 6 AM UTC
+  workflow_dispatch:
+
+jobs:
+  ragas-evaluation:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install ragas trulens-eval deepeval
+      
+      - name: Run RAGAS evaluation
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PINECONE_API_KEY: ${{ secrets.PINECONE_API_KEY }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_PRIVATE_KEY: ${{ secrets.FIREBASE_PRIVATE_KEY }}
+          FIREBASE_CLIENT_EMAIL: ${{ secrets.FIREBASE_CLIENT_EMAIL }}
+        run: |
+          python evaluation/scripts/run_ragas.py
+      
+      - name: Run TruLens evaluation
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PINECONE_API_KEY: ${{ secrets.PINECONE_API_KEY }}
+        run: |
+          python evaluation/scripts/run_trulens.py
+      
+      - name: Run DeepEval tests
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python evaluation/scripts/run_deepeval.py
+      
+      - name: Generate evaluation report
+        run: |
+          python evaluation/scripts/generate_report.py
+      
+      - name: Upload evaluation reports
+        uses: actions/upload-artifact@v3
+        with:
+          name: evaluation-reports
+          path: evaluation/reports/
+      
+      - name: Check RAGAS scores
+        run: |
+          echo "Checking RAGAS scores against thresholds..."
+          python -c "
+          import json
+          with open('evaluation/reports/ragas_report_latest.json') as f:
+              report = json.load(f)
+          
+          # Define thresholds
+          THRESHOLDS = {
+              'faithfulness': 0.8,
+              'answer_relevancy': 0.8,
+              'context_precision': 0.7,
+              'context_recall': 0.7
+          }
+          
+          scores = report['scores']
+          failed = []
+          
+          for metric, threshold in THRESHOLDS.items():
+              score = scores.get(metric, 0)
+              if score < threshold:
+                  failed.append(f'{metric}: {score:.2f} < {threshold}')
+          
+          if failed:
+              print('❌ RAGAS scores below threshold:')
+              for f in failed:
+                  print(f'  - {f}')
+              exit(1)
+          else:
+              print('✅ All RAGAS scores passed!')
+          "
+      
+      - name: Upload results to MLflow
+        if: success()
+        env:
+          MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+        run: |
+          echo "Uploading results to MLflow..."
+          # python scripts/log_to_mlflow.py
+
+  notify-results:
+    runs-on: ubuntu-latest
+    needs: [ragas-evaluation]
+    if: always()
+    
+    steps:
+      - name: Download evaluation reports
+        uses: actions/download-artifact@v3
+        with:
+          name: evaluation-reports
+          path: ./reports
+      
+      - name: Notify Slack
+        if: always()
+        run: |
+          echo "Sending evaluation results to Slack..."
+          # Add Slack notification logic here
+          # curl -X POST -H 'Content-type: application/json' \
+          #   --data "{\"text\":\"RAG Evaluation Complete\"}" \
+          #   ${{ secrets.SLACK_WEBHOOK_URL }}

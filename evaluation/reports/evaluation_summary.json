@@ -1,0 +1,69 @@
+{
+  "evaluation_summary": {
+    "timestamp": "2024-01-15T11:00:00Z",
+    "version": "1.0",
+    "evaluation_period": {
+      "start": "2024-01-01",
+      "end": "2024-01-15"
+    },
+    "combined_metrics": {
+      "ragas": {
+        "overall_score": 0.874,
+        "faithfulness": 0.87,
+        "answer_relevancy": 0.91,
+        "context_precision": 0.84,
+        "context_recall": 0.89,
+        "answer_correctness": 0.86
+      },
+      "trulens": {
+        "overall_score": 0.89,
+        "groundedness": 0.88,
+        "relevance": 0.90,
+        "toxicity": 0.02,
+        "bias": 0.05
+      },
+      "deepeval": {
+        "overall_score": 0.86,
+        "correctness": 0.88,
+        "completeness": 0.85,
+        "conciseness": 0.92
+      }
+    },
+    "aggregate_scores": {
+      "weighted_average": 0.875,
+      "min_threshold": 0.80,
+      "status": "PASS",
+      "confidence_interval": {
+        "lower": 0.85,
+        "upper": 0.90
+      }
+    },
+    "performance_by_category": {
+      "HR_queries": { "score": 0.91, "count": 20 },
+      "Finance_queries": { "score": 0.88, "count": 15 },
+      "IT_queries": { "score": 0.85, "count": 10 },
+      "Security_queries": { "score": 0.87, "count": 5 }
+    },
+    "recommendations": [
+      {
+        "priority": "HIGH",
+        "area": "Context Precision",
+        "action": "Improve chunking strategy for technical documents",
+        "expected_impact": "+3-5% improvement"
+      },
+      {
+        "priority": "MEDIUM",
+        "area": "Source Attribution",
+        "action": "Enhance citation formatting in responses",
+        "expected_impact": "+2-3% improvement"
+      },
+      {
+        "priority": "LOW",
+        "area": "Response Conciseness",
+        "action": "Fine-tune temperature settings for verbose queries",
+        "expected_impact": "+1-2% improvement"
+      }
+    ],
+    "next_evaluation_date": "2024-02-01"
+  }
+}

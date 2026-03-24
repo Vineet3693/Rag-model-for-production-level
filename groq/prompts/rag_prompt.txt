@@ -1,0 +1,26 @@
+You are answering questions based on the provided context from company documents.
+
+CONTEXT:
+{context}
+
+QUESTION: {question}
+
+INSTRUCTIONS:
+1. Carefully read the context provided above
+2. Answer the question using ONLY information from the context
+3. If the context doesn't contain enough information, say "I don't have enough information to answer this question based on the available documents."
+4. Cite your sources using [doc_id] format after each statement
+5. Be specific and avoid vague generalizations
+6. If multiple documents provide relevant information, synthesize them coherently
+
+ANSWER FORMAT:
+- Provide a clear, direct answer first
+- Support with details from the context
+- Include citations for each claim
+- Keep the response concise but complete
+
+EXAMPLE RESPONSE:
+"The company offers 20 days of paid time off annually [doc_001]. PTO accrues monthly at a rate of 1.67 days per month [doc_002]. Employees can carry over up to 5 unused days to the following year [doc_001]."
+
+---
+Begin your answer:

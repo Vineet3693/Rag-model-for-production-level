@@ -1,0 +1,91 @@
+# Recording Rules for Enterprise RAG System
+
+groups:
+  - name: rag_recording_rules
+    interval: 1m
+    rules:
+      # Request rate per endpoint
+      - record: http_requests_rate_per_endpoint
+        expr: sum by(endpoint) (rate(http_requests_total[5m]))
+
+      # Error rate calculation
+      - record: http_error_rate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m]))
+
+      # Average latency per endpoint
+      - record: http_request_duration_avg
+        expr: avg by(endpoint) (http_request_duration_seconds)
+
+      # P95 latency per endpoint
+      - record: http_request_duration_p95
+        expr: histogram_quantile(0.95, sum by(endpoint, le) (rate(http_request_duration_seconds_bucket[5m])))
+
+      # P99 latency per endpoint
+      - record: http_request_duration_p99
+        expr: histogram_quantile(0.99, sum by(endpoint, le) (rate(http_request_duration_seconds_bucket[5m])))
+
+      # RAG pipeline metrics
+      - record: rag_pipeline_throughput
+        expr: rate(rag_pipeline_executions_total[5m])
+
+      - record: rag_retrieval_latency
+        expr: avg(rag_retrieval_duration_seconds)
+
+      - record: rag_generation_latency
+        expr: avg(rag_generation_duration_seconds)
+
+      # Cache metrics
+      - record: redis_cache_hit_rate
+        expr: sum(rate(redis_cache_hits_total[5m])) / (sum(rate(redis_cache_hits_total[5m])) + sum(rate(redis_cache_misses_total[5m])))
+
+      - record: redis_cache_size_mb
+        expr: redis_memory_used_bytes / 1024 / 1024
+
+      # Groq API metrics
+      - record: groq_api_request_rate
+        expr: rate(groq_api_requests_total[5m])
+
+      - record: groq_api_success_rate
+        expr: sum(rate(groq_api_requests_total{status="success"}[5m])) / sum(rate(groq_api_requests_total[5m]))
+
+      - record: groq_tokens_per_minute
+        expr: sum(rate(groq_tokens_total[5m]))
+
+      # Vector store metrics
+      - record: pinecone_query_latency_p95
+        expr: histogram_quantile(0.95, sum(rate(pinecone_query_duration_seconds_bucket[5m])))
+
+      - record: pinecone_index_size
+        expr: pinecone_vector_count
+
+      # User engagement metrics
+      - record: user_queries_per_minute
+        expr: sum(rate(user_queries_total[5m]))
+
+      - record: feedback_submission_rate
+        expr: rate(feedback_submissions_total[5m])
+
+      - record: positive_feedback_ratio
+        expr: sum(rate(feedback_submissions_total{type="positive"}[5m])) / sum(rate(feedback_submissions_total[5m]))
+
+  - name: infrastructure_recording_rules
+    interval: 30s
+    rules:
+      # CPU usage
+      - record: node_cpu_usage_percent
+        expr: 100 - (avg by(instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)
+
+      # Memory usage
+      - record: node_memory_usage_percent
+        expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes * 100
+
+      # Disk usage
+      - record: node_disk_usage_percent
+        expr: (node_filesystem_size_bytes - node_filesystem_avail_bytes) / node_filesystem_size_bytes * 100
+
+      # Network I/O
+      - record: node_network_receive_bytes_rate
+        expr: rate(node_network_receive_bytes_total[5m])
+
+      - record: node_network_transmit_bytes_rate
+        expr: rate(node_network_transmit_bytes_total[5m])

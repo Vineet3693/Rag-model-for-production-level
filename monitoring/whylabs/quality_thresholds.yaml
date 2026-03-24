@@ -1,0 +1,161 @@
+# Data Quality Thresholds
+
+# Completeness Thresholds
+completeness:
+  critical_columns:
+    query_text: 0.99
+    generated_response: 0.99
+    user_id: 0.95
+    timestamp: 1.0
+  
+  standard_columns:
+    session_id: 0.90
+    metadata: 0.85
+    feedback_text: 0.50
+  
+  warning_threshold: 0.95
+  critical_threshold: 0.90
+
+# Uniqueness Thresholds
+uniqueness:
+  query_id:
+    expected_unique: true
+    tolerance: 0.001
+  
+  user_id:
+    expected_unique: false
+    max_duplicate_rate: 0.30
+  
+  session_id:
+    expected_unique: false
+    max_duplicate_rate: 0.50
+
+# Cardinality Thresholds
+cardinality:
+  query_text:
+    max_unique_values: 1000000
+    warning_ratio: 0.8
+  
+  user_id:
+    max_unique_values: 100000
+    warning_ratio: 0.9
+  
+  model_name:
+    expected_values:
+      - llama3-70b-8192
+      - llama3-8b-8192
+      - mixtral-8x7b-32768
+    allow_new_values: false
+
+# Distribution Thresholds
+distribution:
+  tokens_used:
+    type: numeric
+    min_expected: 1
+    max_expected: 8192
+    warning_deviation: 2.0
+  
+  retrieval_time_ms:
+    type: numeric
+    min_expected: 10
+    max_expected: 5000
+    warning_deviation: 3.0
+  
+  relevance_score:
+    type: numeric
+    min_expected: 0.0
+    max_expected: 1.0
+    expected_mean_min: 0.5
+    expected_mean_max: 0.9
+
+# Outlier Detection
+outliers:
+  methods:
+    stddev:
+      enabled: true
+      threshold: 3.0
+    
+    iqr:
+      enabled: true
+      multiplier: 1.5
+    
+    isolation_forest:
+      enabled: true
+      contamination: 0.01
+  
+  columns:
+    - retrieval_time_ms
+    - generation_time_ms
+    - tokens_used
+    - relevance_score
+  
+  action_on_detection: log_and_alert
+
+# Drift Thresholds
+drift:
+  psi:
+    warning: 0.1
+    critical: 0.2
+  
+  ks_test:
+    warning: 0.05
+    critical: 0.1
+  
+  js_divergence:
+    warning: 0.1
+    critical: 0.2
+  
+  monitoring_window_days: 7
+  baseline_window_days: 30
+
+# Freshness Thresholds
+freshness:
+  queries:
+    max_latency_minutes: 5
+    warning_latency_minutes: 2
+  
+  feedback:
+    max_latency_hours: 24
+    warning_latency_hours: 12
+  
+  profiles:
+    max_age_hours: 2
+    warning_age_hours: 1
+
+# Volume Thresholds
+volume:
+  queries_per_minute:
+    min_expected: 10
+    max_expected: 1000
+    warning_deviation_percent: 50
+  
+  error_rate:
+    warning_threshold: 0.02
+    critical_threshold: 0.05
+  
+  feedback_rate:
+    min_expected: 0.01
+    warning_threshold: 0.005
+
+# Schema Validation
+schema:
+  strict_mode: true
+  
+  required_fields:
+    queries:
+      - query_id
+      - query_text
+      - timestamp
+    
+    retrievals:
+      - retrieval_id
+      - query_id
+      - document_ids
+    
+    generations:
+      - generation_id
+      - query_id
+      - generated_response
+    
+  type_enforcement: true
+  allow_null_in_required: false

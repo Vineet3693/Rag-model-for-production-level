@@ -1,0 +1,98 @@
+# Arize AI Configuration
+
+# API Configuration
+arize:
+  api_key: ${ARIZE_API_KEY}
+  space_key: ${ARIZE_SPACE_KEY}
+  endpoint: https://otlp.arize.com
+  timeout_seconds: 30
+  max_retries: 3
+
+# Model Monitoring
+models:
+  - name: rag-pipeline
+    model_type: retrieval_augmented_generation
+    features:
+      - query_text
+      - retrieved_documents
+      - generated_response
+      - relevance_score
+    predictions:
+      - faithfulness_score
+      - relevancy_score
+      - answer_correctness
+    actuals:
+      - user_feedback
+      - ground_truth_answer
+
+# Drift Detection
+drift:
+  enabled: true
+  check_interval_hours: 6
+  baseline_period_days: 7
+  monitoring_period_days: 1
+  thresholds:
+    feature_drift: 0.1
+    prediction_drift: 0.15
+    performance_drift: 0.2
+
+# Alerting
+alerts:
+  enabled: true
+  channels:
+    - type: slack
+      webhook_url: ${SLACK_WEBHOOK_URL}
+    - type: email
+      recipients:
+        - ml-team@company.com
+  conditions:
+    - metric: drift_score
+      operator: greater_than
+      threshold: 0.2
+    - metric: error_rate
+      operator: greater_than
+      threshold: 0.05
+
+# Data Quality
+data_quality:
+  checks:
+    - name: null_check
+      columns:
+        - query_text
+        - generated_response
+      threshold: 0.01
+    - name: cardinality_check
+      columns:
+        - user_id
+      max_cardinality: 100000
+    - name: range_check
+      column: relevance_score
+      min_value: 0
+      max_value: 1
+
+# Embedding Monitoring
+embeddings:
+  enabled: true
+  dimensions: 1024
+  clustering:
+    enabled: true
+    algorithm: umap
+    n_neighbors: 15
+    min_dist: 0.1
+  outlier_detection:
+    enabled: true
+    method: isolation_forest
+    contamination: 0.01
+
+# Performance Tracking
+performance:
+  metrics:
+    - latency_p50
+    - latency_p95
+    - latency_p99
+    - throughput_qps
+    - error_rate
+  sla_targets:
+    latency_p95_ms: 500
+    error_rate_percent: 1
+    availability_percent: 99.9

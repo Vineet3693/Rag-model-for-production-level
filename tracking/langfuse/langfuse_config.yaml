@@ -1,0 +1,36 @@
+# LangFuse Configuration
+langfuse:
+  public_key: "${LANGFUSE_PUBLIC_KEY}"
+  secret_key: "${LANGFUSE_SECRET_KEY}"
+  host: "http://localhost:3000"
+
+tracing:
+  enabled: true
+  flush_at: 10
+  flush_interval: 5
+  max_retries: 3
+  request_timeout: 10
+
+logging:
+  log_prompts: true
+  log_generations: true
+  log_scores: true
+  log_metadata: true
+  log_events: true
+
+sessions:
+  track_sessions: true
+  session_timeout_minutes: 30
+
+evaluation:
+  auto_score: false
+  custom_metrics:
+    - name: "retrieval_precision"
+      type: "numeric"
+    - name: "answer_quality"
+      type: "numeric"
+
+alerts:
+  enabled: true
+  error_rate_threshold: 0.05
+  latency_p95_threshold_ms: 3000

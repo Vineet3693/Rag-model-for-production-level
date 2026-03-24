@@ -1,0 +1,50 @@
+# Model Comparison Experiment Configuration
+experiment:
+  name: "llm_model_comparison"
+  description: "Compare different LLM models for RAG generation quality"
+
+models:
+  primary:
+    - name: "llama3-70b-8192"
+      provider: "groq"
+      context_window: 8192
+      max_tokens: 2048
+    - name: "mixtral-8x7b-32768"
+      provider: "groq"
+      context_window: 32768
+      max_tokens: 4096
+    - name: "llama3-8b-8192"
+      provider: "groq"
+      context_window: 8192
+      max_tokens: 2048
+
+parameters:
+  temperatures: [0.0, 0.1, 0.3, 0.5]
+  top_p_values: [0.9, 0.95, 1.0]
+  max_tokens: [512, 1024, 2048]
+
+metrics:
+  primary: "overall_quality_score"
+  secondary:
+    - "faithfulness"
+    - "answer_relevancy"
+    - "context_utilization"
+    - "response_coherence"
+    - "latency_ms"
+    - "tokens_per_second"
+    - "cost_per_query"
+
+dataset:
+  name: "golden_dataset"
+  queries: 200
+  difficulty_levels: ["easy", "medium", "hard"]
+
+retrieval:
+  top_k: 5
+  use_reranker: true
+  chunk_size: 512
+
+execution:
+  parallel: false
+  timeout_per_run: 600
+  retry_count: 3

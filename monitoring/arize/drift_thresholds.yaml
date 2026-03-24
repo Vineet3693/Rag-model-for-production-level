@@ -1,0 +1,91 @@
+# Drift Detection Thresholds
+
+# Feature Drift Thresholds
+feature_drift:
+  query_length:
+    method: psi  # Population Stability Index
+    warning: 0.1
+    critical: 0.2
+  query_complexity:
+    method: psi
+    warning: 0.1
+    critical: 0.2
+  retrieved_doc_count:
+    method: psi
+    warning: 0.15
+    critical: 0.25
+
+# Prediction Drift Thresholds
+prediction_drift:
+  faithfulness_score:
+    method: ks_test  # Kolmogorov-Smirnov Test
+    warning: 0.1
+    critical: 0.2
+  relevancy_score:
+    method: ks_test
+    warning: 0.1
+    critical: 0.2
+  answer_similarity:
+    method: psi
+    warning: 0.15
+    critical: 0.25
+
+# Performance Drift Thresholds
+performance_drift:
+  latency_p95:
+    method: relative_change
+    warning: 0.2  # 20% increase
+    critical: 0.5  # 50% increase
+  error_rate:
+    method: absolute_change
+    warning: 0.02  # 2% increase
+    critical: 0.05  # 5% increase
+  throughput:
+    method: relative_change
+    warning: -0.15  # 15% decrease
+    critical: -0.30  # 30% decrease
+
+# Concept Drift Thresholds
+concept_drift:
+  query_intent_distribution:
+    method: chi_square
+    warning: 0.1
+    critical: 0.2
+  topic_distribution:
+    method: js_divergence  # Jensen-Shannon Divergence
+    warning: 0.15
+    critical: 0.25
+
+# Data Quality Drift
+data_quality_drift:
+  null_rate:
+    warning: 0.05
+    critical: 0.1
+  duplicate_rate:
+    warning: 0.02
+    critical: 0.05
+  outlier_rate:
+    warning: 0.05
+    critical: 0.1
+
+# Baseline Configuration
+baseline:
+  type: rolling
+  window_days: 7
+  min_samples: 1000
+  update_frequency: daily
+
+# Alert Configuration
+alerting:
+  cooldown_minutes: 60
+  severity_levels:
+    - name: warning
+      actions:
+        - log
+        - slack_notification
+    - name: critical
+      actions:
+        - log
+        - slack_notification
+        - email_notification
+        - pagerduty_alert

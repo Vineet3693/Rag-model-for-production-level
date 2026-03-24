@@ -1,0 +1,74 @@
+enterprise-rag-firebase-groq/
+├── README.md
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+├── requirements.txt
+├── backend/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py                # FastAPI entry point
+│   │   ├── config.py              # Settings (Groq, Firebase, Pinecone)
+│   │   ├── dependencies.py        # Firebase Auth verification, Rate limiting
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   ├── query.py           # Pydantic models for requests
+│   │   │   └── response.py        # Pydantic models for responses
+│   │   ├── services/
+│   │   │   ├── __init__.py
+│   │   │   ├── groq_llm.py        # Groq Llama3/Mixtral integration
+│   │   │   ├── embedding.py       # BAAI/bge-large or Ada-002
+│   │   │   ├── vector_store.py    # Pinecone/ChromaDB logic
+│   │   │   ├── reranker.py        # Cohere/BGE Re-ranking
+│   │   │   └── firebase_db.py     # Firestore interactions
+│   │   ├── routers/
+│   │   │   ├── __init__.py
+│   │   │   ├── chat.py            # Chat endpoints
+│   │   │   ├── ingestion.py       # Document upload & processing
+│   │   │   └── evaluation.py      # RAGAS/TruLens triggers
+│   │   ├── utils/
+│   │   │   ├── __init__.py
+│   │   │   ├── text_cleaner.py    # Preprocessing logic
+│   │   │   ├── chunking.py        # Semantic/Size-based chunking
+│   │   │   └── guardrails.py      # PII/Toxicity checks
+│   │   └── evaluators/
+│   │       ├── __init__.py
+│   │       ├── ragas_eval.py      # RAGAS scoring
+│   │       └── deepeval_tests.py  # DeepEval unit tests
+│   ├── tests/
+│   │   ├── __init__.py
+│   │   ├── test_chat.py
+│   │   └── test_ingestion.py
+│   └── Dockerfile
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── ChatInterface.tsx
+│   │   │   ├── DocumentUpload.tsx
+│   │   │   └── Dashboard.tsx
+│   │   ├── hooks/
+│   │   │   ├── useAuth.ts
+│   │   │   └── useChat.ts
+│   │   ├── lib/
+│   │   │   ├── firebase.ts        # Firebase client init
+│   │   │   └── api.ts             # FastAPI client
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   ├── package.json
+│   ├── tailwind.config.js
+│   ├── tsconfig.json
+│   ├── vite.config.ts
+│   └── Dockerfile
+├── infrastructure/
+│   ├── firebase/
+│   │   ├── firestore.rules        # Security rules
+│   │   ├── storage.rules          # File access rules
+│   │   └── functions/
+│   │       ├── index.ts           # Cloud Functions for ingestion
+│   │       └── package.json
+│   └── docker/
+│       ├── redis.conf
+│       └── prometheus.yml
+└── scripts/
+    ├── seed_data.py
+    └── deploy_firebase.sh
